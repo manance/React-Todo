@@ -1,11 +1,36 @@
 import {useState} from 'react';
 
-function ToDo({task, completed}) {
-    const [check, setCheck] = useState(completed);
+function ToDo({task, completed, id, onDelete, onToggle}) {
+    const [isEditing, setIsEditing] = useState(false);
+    const [editValue, setEditValue] = useState(task);
+    function handleSubmit(event) {
+        event.prevenDefault();
+        onEdit(id, editValue);
+        setIsEditing(false);
+    }
+    if (isEditing) {
+        return (
+            <article>
+                <form onSubmit={handleSubmit}>
+                    <input
+                        value={editValue}
+                        onChange={(e) => setEditValue(e.target.value)}
+                        autoFocus
+                    />
+                    <button type="submit">Saglabāt</button>
+                    <button type="button" onClick={() => setIsEditing(false)}>Atcelt</button>
+                </form>
+            </article>
+        );
+    }
+
     return (
-        <label>{task}
-            <input type="checkbox" checked={check} onChange={() => setCheck(!check)} />
-        </label>
+        <article>{task}
+            <input type="checkbox" checked={completed} onChange={() => onToggle(id)} />
+            <button onClick={() => setIsEditing(true)}>Labot</button>
+            <button onClick={() => onDelete(id)}>Dzēst</button>
+        </article>
     );
+
 }
 export default ToDo;
