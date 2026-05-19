@@ -74,6 +74,10 @@ function App() {
     setDiaries(diaries => diaries.filter(diary => diary.id !== id));
   }
 
+  function handleDiaryEdit(id, newHeading, newBody) {
+    setDiaries(diaries => diaries.map(diary => diary.id === id ? { ...diary, title: newHeading, body: newBody } : diary));
+  }
+
   return (
     <>
       <form onSubmit={handleAdd}>
@@ -104,7 +108,7 @@ function App() {
           <input type="submit" value="Pievienot"/>
         </form>
         {diaries.map((diary) => (
-          <Diary key={diary.id} {...diary} onDelete={handleDiaryDelete}/>
+          <Diary key={diary.id} {...diary} onDelete={handleDiaryDelete} onEdit={handleDiaryEdit}/>
         ))}
       </div>
     </>
