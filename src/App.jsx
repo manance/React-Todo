@@ -5,6 +5,7 @@ import {useState} from 'react'
 
 function App() {
 
+  //ToDo
   const [todos, setToDos] = useState([
     {'id': 1, 'task': "Iemācīties React", 'completed': false},
     {'id': 2, 'task': "Iemācīties Laravel", 'completed': true},
@@ -12,14 +13,6 @@ function App() {
   ]);
 
   const [newTask, setNewTask] = useState("");
-
-  const [editValue, setEditValue] = useState(task);
-
-  const diaries = [
-    {'id': 1, 'title': "Krītiņi", 'body': "Es apēdu krītiņus!", 'date': "2026-13-05"},
-    {'id': 2, 'title': "Brāļa dzimšanas diena", 'body': "Brālis dabuja garšīgu kūku", 'date': "2026-14-05"},
-    {'id': 3, 'title': "Projekts", 'body': "Projekts ir gandrīz pabeigts", 'date': "2026-14-05"},
-  ];
 
   function handleAdd(event) {
     event.preventDefault();
@@ -33,7 +26,7 @@ function App() {
   }
 
   function handleDelete(id) {
-    setToDos((prevToDos) => prevToDos.filter(todo => todo.id !== id));
+    setToDos(prevToDos => prevToDos.filter(todo => todo.id !== id));
   }
 
   function handleToggle(id) {
@@ -52,6 +45,35 @@ function App() {
     );
   }
 
+  //Diary
+  const [diaries, setDiaries] = useState([
+    {'id': 1, 'title': "Krītiņi", 'body': "Es apēdu krītiņus!", 'date': "2026-13-05"},
+    {'id': 2, 'title': "Brāļa dzimšanas diena", 'body': "Brālis dabuja garšīgu kūku", 'date': "2026-14-05"},
+    {'id': 3, 'title': "Projekts", 'body': "Projekts ir gandrīz pabeigts", 'date': "2026-14-05"},
+  ]);
+
+  const[newHeading, setNewHeading] = useState('');
+  const[newBody, setNewBody] = useState('');
+  const[newDate, setNewDate] = useState('');
+
+  function handleDiaryAdd(event) {
+    event.preventDefault();
+    const newDiary = {
+      id: crypto.randomUUID(),
+      title: newHeading,
+      body: newBody,
+      date: newDate
+    };
+    setDiaries([...diaries, newDiary]);
+    setNewHeading('');
+    setNewBody('');
+    setNewDate('');
+  }
+
+  function handleDiaryDelete(id){
+    setDiaries(diaries => diaries.filter(diary => diary.id !== id));
+  }
+
   return (
     <>
       <form onSubmit={handleAdd}>
@@ -66,9 +88,25 @@ function App() {
           <ToDo key={todo.id} {...todo} onDelete={handleDelete} onToggle={handleToggle} onEdit={handleEdit}/>
         ))}
       </div>
-      {diaries.map((diary) => (
-        <Diary key={diary.id} {...diary}/>
-      ))}
+
+      <div>
+        <h1>Dienasgrāmata</h1>
+        <form onSubmit={handleDiaryAdd}>
+          <label>Nosaukums: 
+            <input value={newHeading} onChange={event => setNewHeading(event.target.value)}/>
+          </label>
+          <label>Saturs: 
+            <input vlaue={newBody} onChange={event => setNewBody(event.target.value)}/>
+          </label>
+          <label>Datums: 
+            <input type="date" value={newDate} onChange={event => setNewDate(event.target.value)}/>
+          </label>
+          <input type="submit" value="Pievienot"/>
+        </form>
+        {diaries.map((diary) => (
+          <Diary key={diary.id} {...diary} onDelete={handleDiaryDelete}/>
+        ))}
+      </div>
     </>
   )
 }

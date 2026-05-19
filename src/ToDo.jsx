@@ -1,10 +1,10 @@
 import {useState} from 'react';
 
-function ToDo({task, completed, id, onDelete, onToggle}) {
+function ToDo({task, completed, id, onDelete, onToggle, onEdit}) {
     const [isEditing, setIsEditing] = useState(false);
     const [editValue, setEditValue] = useState(task);
     function handleSubmit(event) {
-        event.prevenDefault();
+        event.preventDefault();
         onEdit(id, editValue);
         setIsEditing(false);
     }
